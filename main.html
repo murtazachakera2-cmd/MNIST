@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title> Digit Recognizer</title>
+        <style>
+            body { font-family: 'Segoe UI'; text-align: center;}
+            #grid {
+                display: -ms-inline-grid;
+                grid-template-columns: repeat(28,20px);
+                grid-template-rows: repeat(28,20px);
+                border: 2px solid #000000;
+                user-select: none;
+            }
+            .cell { width: 20px; height: 20px; background: #333; border: 1px solid #eee; box-sizing: border-box;}
+            .cell.on {background: #000;}
+        </style>
+    </head>
+
+<body>
+    <h2> Draw a digit</h2>
+    <div id="grid"></div>
+    <br><br>
+    <buttom id="predict">Predict</buttom>
+    <button id="clear">Clear</button>
+    <div id="result">Get Result</div>
+<script>
+    const grid = document.getElementById("grid");
+    const cells = [];
+    let drawing = false;
+
+    for (let i = 0; i < 784; i++) {
+        const cell = document.createElement("div");
+        cell.className(cell);
+        cell.addEventListener("mousedown", () => { drawing = true; cell.classList.add("on"); });
+        cell.addEventListener("mouseenter", () => { if (drawing) cell.classList.add("on"); });
+        grid.appendChild(cell);
+        cells.push(cell);
+    }
+    document.addEventListener("mouseup", () => drawing = false)
+
+    document.getElementById("clear").addEventListener("click",  () => {
+        cells.forEach(c => c.classList.remove("on"));
+        document.getElementById("result").textContent = "";
+    });
+
+    document.getElementById("predict").addEventListener("click", async () => {
+        const pixels = cells.map(c => classList.contains("on") ? 1 : 0);
+        const res = await fetch("/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({pixels})
+        });
+    });
+</script>
+</body>
+</html>
