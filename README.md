@@ -6,6 +6,11 @@ Imports required
 - Pandas
 - idx2numpy
 
+# Haiku
+This is a haiku
+About me writing a haiku
+This ends the haiku
+
 # Neural network Architecture
 Input layer - 784 neurons
 Layer 1 - 10 neurons
