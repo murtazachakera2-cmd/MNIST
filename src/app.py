@@ -1,3 +1,8 @@
+## UNUSED FOR THE TIME BEING 
+## reason: I learned javascript and turned it into a website
+## because I wanted a website not a webapp
+
+
 import numpy as np
 from flask import Flask, request, jsonify, send_from_directory
 
