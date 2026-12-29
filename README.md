@@ -1,10 +1,7 @@
 ## MNIST
 Created an algorithm for MNIST
 
-Imports required
-- Numpy
-- Pandas
-- idx2numpy
+[View it here](https://murtazachakera2-cmd.github.io/)
 
 # Haiku
 This is a haiku
